@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: #3d3a3ae1;
+  color: #f6ecec;
+}
+
+.main-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* Slideshow container */
+.slides {
+  width: 650px;
+  height:1060px; 
+  overflow: hidden;
+  position: relative;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px #30edc4;
+  justify-content: center;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  animation: slideImages 9s infinite;
+  transition: opacity 1s ease-in-out, transform 1s ease;
+}
+
+.slides img:hover {
+  transform: scale(1.05);
+}
+
+.slides img:nth-child(1) { animation-delay: 0s; }
+.slides img:nth-child(2) { animation-delay: 3s; }
+.slides img:nth-child(3) { animation-delay: 6s; }
+
+@keyframes slideImages {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  30%  { opacity: 1; }
+  40%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Text content */
+.text-content {
+  max-width: 600px;
+}
+
+/* Slide-in Animation */
+.slide-in {
+  opacity: 0;
+  transform: translateX(80px);
+  animation: slideIn 1s forwards ease;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(to right, #30edc4, #000000);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2em;
+}
+
+/* General Section Styling */
+.section {
+  padding: 20px 0;
+}
+
+.section h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.section p {
+  font-size: 1.1em;
+  line-height: 1.7;
+}
+
+/* CTA Buttons */
+.cta {
+    background: linear-gradient(to right, #30edc4, #000000);
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;   
+}
+
+.cta button {
+  margin: 10px;
+  padding: 12px 20px;
+  background-color: #2575fc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cta button:hover {
+  background-color: #1a5ed9;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(to right, #30edc4, #000000);;
+  margin-top: 30px;
+  font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .slides {
+    width: 90%;
+    height: auto;
+  }
+
+  .slides img {
+    height: auto;
+  }
+
+  .text-content {
+    width: 100%;
+    padding: 0 10px;
+  }
+}
